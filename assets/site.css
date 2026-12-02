@@ -338,5 +338,7 @@ section.om .st{padding-top:calc(var(--hh) + 16px)}
   .ln{font-size:clamp(32px,8.6vw,40px)}
   .seven .h2,.h2{font-size:clamp(34px,9vw,42px)}
   .tabs .tb{font-size:18px}
+  .amt{font-size:clamp(44px,13vw,60px)}
+  .tile{max-width:100%;padding-inline:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fdone .tick path{stroke-dashoffset:0}.ln span{color:var(--ink)}}
