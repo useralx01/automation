@@ -1,4 +1,4 @@
-// Small behaviour only: phone menu, header that tucks away on the way down, films that load when visible,
+// Small behaviour only: phone menu, films that load and play when visible,
 // and the film player (click = the full film with sound, × = back to the silent loop). No storage, no tracking.
 (()=>{
 const d=document,root=d.documentElement,DE=root.lang==='de',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -14,12 +14,7 @@ if(mb&&mn){
  addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('on'))shut()});
 }
 
-// header tucks away on the way down and comes back on the way up
-const hd=d.querySelector('.hd');let ly=scrollY,tick=0;
-addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const y=scrollY;
- if(hd){if(y>240&&y>ly+4&&!root.classList.contains('lock'))hd.classList.add('up');else if(y<ly-4||y<240)hd.classList.remove('up')}ly=y})},{passive:true});
-// a link to a section brings the header back so it never covers a heading
-addEventListener('hashchange',()=>hd&&hd.classList.remove('up'));
+// the header stays where it is (2 Dec: nothing moves unless pressed, except the films)
 
 // films: the silent loop loads only when it comes near the screen, poster first
 const loops=[...d.querySelectorAll('video[data-src]')];

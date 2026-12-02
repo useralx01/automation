@@ -51,7 +51,7 @@ const mailto=(type,rows)=>{location.href='mailto:'+MAIL+'?subject='+encodeURICom
 function mark(f,bad,err){f.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
  bad.forEach(n=>{const el=f.elements[n];if(el&&el.setAttribute)el.setAttribute('aria-invalid','true')});
  const m=[];if(bad.includes('slot'))m.push(S.pick);if(bad.includes('name'))m.push(S.name);if(bad.includes('email'))m.push(S.email);if(bad.includes('about'))m.push(S.about);
- err.textContent=m.length?S.please+m.join(', ').replace(/, ([^,]*)$/,S.and+'$1')+'.':'';
+ err.textContent=m.length?S.please+(m.length>1?m.slice(0,-1).join(', ')+S.and+m[m.length-1]:m[0])+'.':'';
  if(bad.length){const first=f.elements[bad[0]];if(first&&first.focus&&bad[0]!=='slot')first.focus()}}
 function live(f){f.addEventListener('input',e=>{const t=e.target;if(t.getAttribute&&t.getAttribute('aria-invalid')){
  const n=t.name,v=(t.value||'').trim();if((n==='email'&&okMail(v))||(n!=='email'&&v))t.removeAttribute('aria-invalid')}
