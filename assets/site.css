@@ -70,7 +70,8 @@ ul,ol{list-style:none}
 
 /* films: the pictures. Rounded, nothing around them. The play button is a quiet text button under the film. */
 .film{position:relative}
-.film video,.pf video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:var(--r);background:var(--band)}
+/* the film's own shape (16:9 until it loads), never cropped */
+.film video,.pf video{display:block;width:100%;aspect-ratio:auto 16/9;height:auto;object-fit:contain;border-radius:var(--r);background:var(--band)}
 .film:not(.xp) video{cursor:pointer}
 .film.xp video{object-fit:contain;background:var(--dark)}
 .film .play{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:17px;font-weight:500;color:var(--acc)}
